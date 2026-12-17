@@ -1,6 +1,6 @@
 # ADR-0001: Application stack and content-delivery defaults
 
-- **Status:** Proposed — awaiting owner approval (task 0.4)
+- **Status:** Accepted — 2026-12-17 (owner approval, task 0.4)
 - **Date:** 2026-12-17
 - **Task:** 0.4
 
