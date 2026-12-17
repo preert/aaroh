@@ -1,0 +1,11 @@
+#!/bin/sh
+# Aaroh pre-commit hook: scan staged changes for secrets with gitleaks.
+# docs/TODO.md §2.2 — gitleaks runs as a pre-commit hook and in CI.
+set -eu
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found. Install it: brew install gitleaks" >&2
+  exit 1
+fi
+
+exec gitleaks git --staged --no-banner --redact

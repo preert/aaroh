@@ -1,0 +1,42 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# --- Secrets: never commit (docs/TODO.md §2.2, SECURITY.md) ---
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+.firebase/
+
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+
+# --- Firebase emulators and debug output ---
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.database-debug.log
+
+# --- Logs ---
+*.log

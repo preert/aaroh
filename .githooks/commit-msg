@@ -1,0 +1,34 @@
+#!/bin/sh
+# Aaroh commit-msg hook: reject messages that are not Conventional Commits.
+# Activated by `git config core.hooksPath .githooks` (scripts/bootstrap.sh).
+# Rules: docs/TODO.md §2.2 — type(scope): summary, 72 chars max, types:
+# feat fix test docs refactor perf build ci chore.
+set -eu
+
+msg_file="$1"
+
+# First non-comment, non-blank line is the subject.
+subject=$(grep -v '^#' "$msg_file" | sed -n '/[^[:space:]]/{p;q;}')
+if [ -z "$subject" ]; then
+  echo "commit-msg: empty commit subject" >&2
+  exit 1
+fi
+
+# Git-generated merge and revert messages are exempt.
+case "$subject" in
+  "Merge "* | "Revert "*) exit 0 ;;
+esac
+
+if ! printf '%s\n' "$subject" | grep -Eq '^(feat|fix|test|docs|refactor|perf|build|ci|chore)(\([a-z0-9._/-]+\))?!?: .+'; then
+  echo "commit-msg: not a Conventional Commit: $subject" >&2
+  echo "expected: type(scope): summary  (type in: feat fix test docs refactor perf build ci chore)" >&2
+  exit 1
+fi
+
+len=$(printf '%s' "$subject" | wc -c | tr -d ' ')
+if [ "$len" -gt 72 ]; then
+  echo "commit-msg: subject is $len chars, maximum is 72" >&2
+  exit 1
+fi
+
+exit 0
