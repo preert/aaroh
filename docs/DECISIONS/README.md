@@ -30,5 +30,5 @@ Next free number for anything else: **ADR-0008**.
 
 | Date | Decision | Answer |
 | --- | --- | --- |
-| 2026-12-17 | Where the code lives | Private GitHub repository `preert/aaroh`; required checks and squash merges on `develop`/`main` |
+| 2026-12-17 | Where the code lives | GitHub repository `preert/aaroh`. Created private; the owner then chose to make it **public**, because GitHub gates required status checks (branch protection and rulesets) on paid plans for private repos. No secrets are in the repository (gitleaks enforced locally and in CI) |
 | 2026-12-17 | Task 0.2 acceptance timing | Docs and bootstrap CI land in 0.2; the full "app, functions and admin on emulators" proof re-verifies at checkpoint 0.CP |

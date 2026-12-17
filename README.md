@@ -80,6 +80,7 @@ emulator suite; shared work uses the **dev** project only.
 
 ```sh
 ./scripts/test-commit-msg-hook.sh   # git hook tests (exists today)
+./scripts/bootstrap.sh              # full clean-machine setup check
 cd app && flutter test               # task 0.6 onwards
 cd functions && npm test             # task 0.7 onwards
 cd admin && npm test                 # task 0.8 onwards
