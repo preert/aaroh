@@ -14,6 +14,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  detect:
+    name: Detect projects
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.projects.outputs.app }}
+      functions: ${{ steps.projects.outputs.functions }}
+      admin: ${{ steps.projects.outputs.admin }}
+      emulators: ${{ steps.projects.outputs.emulators }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # hashFiles is not available in job-level `if`, so project jobs are gated
+      # on these outputs instead. They flip to true when tasks 0.6-0.8 land.
+      - name: Check which projects exist
+        id: projects
+        run: |
+          check() {
+            if [ -f "$2" ]; then echo "$1=true" >> "$GITHUB_OUTPUT";
+            else echo "$1=false" >> "$GITHUB_OUTPUT"; fi
+          }
+          check app app/pubspec.yaml
+          check functions functions/package.json
+          check admin admin/package.json
+          check emulators firebase.json
+
   bootstrap:
     name: Bootstrap
     runs-on: ubuntu-latest
@@ -99,7 +125,8 @@ jobs:
 
   app:
     name: App
-    if: ${{ hashFiles('app/pubspec.yaml') != '' }}
+    needs: detect
+    if: ${{ needs.detect.outputs.app == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -133,7 +160,8 @@ jobs:
 
   functions:
     name: Functions
-    if: ${{ hashFiles('functions/package.json') != '' }}
+    needs: detect
+    if: ${{ needs.detect.outputs.functions == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -165,7 +193,8 @@ jobs:
 
   admin:
     name: Admin
-    if: ${{ hashFiles('admin/package.json') != '' }}
+    needs: detect
+    if: ${{ needs.detect.outputs.admin == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -196,7 +225,8 @@ jobs:
 
   emulators:
     name: Emulators
-    if: ${{ hashFiles('firebase.json') != '' }}
+    needs: detect
+    if: ${{ needs.detect.outputs.emulators == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -225,6 +255,7 @@ jobs:
     name: CI Gate
     if: ${{ always() }}
     needs:
+      - detect
       - bootstrap
       - commit-lint
       - secret-scan
