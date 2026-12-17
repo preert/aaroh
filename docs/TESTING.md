@@ -41,6 +41,8 @@ are applied and which commands run where.
 | Package | Command | Available since |
 | --- | --- | --- |
 | Repo hooks | `./scripts/test-commit-msg-hook.sh` | task 0.1 |
+| Commit messages | `./scripts/check-commits.sh [range]` | task 0.3 |
+| Dependency audit | `./scripts/dependency-audit.sh` | task 0.3 |
 | README bootstrap | `./scripts/bootstrap.sh` | task 0.2 |
 | App | `cd app && flutter analyze && flutter test` | task 0.6 |
 | App coverage | `cd app && flutter test --coverage` | task 0.6 |
@@ -57,6 +59,7 @@ thing.
 
 | CI job | What it proves |
 | --- | --- |
+| Detect projects | reports which of `app`, `functions`, `admin` and `firebase.json` exist; the project jobs gate on it |
 | Bootstrap | README steps run on a clean machine |
 | Commit lint | every PR commit is a Conventional Commit |
 | Secret scan | gitleaks finds no secrets in history or diff |

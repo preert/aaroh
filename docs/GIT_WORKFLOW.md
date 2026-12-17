@@ -80,5 +80,5 @@ new version. Launch is `v1.0.0`.
 
 | Decision | Answer |
 | --- | --- |
-| Remote hosting | Private GitHub repository `preert/aaroh`; required status checks on `develop` and `main`; squash merges only |
+| Remote hosting | GitHub repository `preert/aaroh`; required status check **CI Gate** (no admin bypass) and squash merges on `develop`/`main`; force pushes and branch deletion blocked. The owner chose to make the repo **public** on 2026-12-17 — GitHub gates required checks on paid plans for private repos |
 | Task 0.2 acceptance timing | Docs + bootstrap CI land now; the "app, functions and admin on emulators" proof re-verifies at checkpoint 0.CP (after tasks 0.6–0.8) |
