@@ -12,3 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository bootstrap: monorepo layout (`app`, `functions`, `admin`, `packages`,
   `docs`), `main` and `develop` branches, pull request template, CODEOWNERS and a
   Conventional Commits hook with its test suite. (0.1)
+- Documentation skeleton: README with clean-machine bootstrap steps,
+  ARCHITECTURE with context diagram, TESTING, GIT_WORKFLOW, SECURITY,
+  CONTRIBUTING, ADR template and index, plus `scripts/bootstrap.sh` and the CI
+  bootstrap job that runs the README steps. (0.2)
