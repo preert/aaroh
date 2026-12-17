@@ -16,7 +16,7 @@ The plan reserves these numbers; do not reuse or renumber them.
 
 | ADR | Topic | Task | Status |
 | --- | --- | --- | --- |
-| ADR-0001 | Stack and defaults (why packs, not live Firestore reads) | 0.4 | not started |
+| ADR-0001 | [Stack and defaults](0001-stack-and-defaults.md) (why packs, not live Firestore reads) | 0.4 | **Accepted (2026-12-17)** |
 | ADR-0002 | Name and IDs (Aaroh, `in.aartiq.aaroh`) | 0.5 | not started |
 | ADR-0003 | PDF engine | 0.14 | not started |
 | ADR-0004 | Content digitization workflow | 0.16 | not started |

@@ -20,3 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   dependency audit (npm audit + osv-scanner), guarded App/Functions/Admin/
   Emulators jobs with caching, and a CI Gate job required on `develop` and
   `main`; proven that a deliberately failing test blocks a merge. (0.3)
+- ADR-0001: stack and content-delivery defaults — criteria, rejected
+  alternatives per layer, and the argument for signed chapter packs over live
+  Firestore reads. (0.4)

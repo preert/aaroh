@@ -1,8 +1,8 @@
 # Architecture
 
-> Draft for Phase 0. The stack decisions below are confirmed by
-> [`docs/TODO.md`](TODO.md) §4 and get their formal record in **ADR-0001**
-> (task 0.4). Update this document when an ADR changes a decision.
+> Draft for Phase 0. The stack decisions below are recorded formally in
+> [ADR-0001](DECISIONS/0001-stack-and-defaults.md) (task 0.4, accepted
+> 2026-12-17). Update this document when an ADR changes a decision.
 
 ## Context
 
