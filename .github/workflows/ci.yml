@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -41,3 +44,200 @@ jobs:
 
       - name: Run README bootstrap steps
         run: ./scripts/bootstrap.sh
+
+  commit-lint:
+    name: Commit lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate commit messages with .githooks/commit-msg
+        run: ./scripts/check-commits.sh
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install gitleaks (pinned)
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o /tmp/gitleaks.tgz
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan full history for secrets
+        run: gitleaks git . --redact --no-banner
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Install osv-scanner (pinned)
+        run: |
+          curl -sSfL "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64" -o /tmp/osv-scanner
+          sudo install -m 0755 /tmp/osv-scanner /usr/local/bin/osv-scanner
+          osv-scanner --version
+
+      - name: Audit lockfiles
+        run: ./scripts/dependency-audit.sh
+
+  app:
+    name: App
+    if: ${{ hashFiles('app/pubspec.yaml') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Check formatting
+        working-directory: app
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze
+
+      - name: Test with coverage
+        working-directory: app
+        run: flutter test --coverage
+
+      - name: Build debug APK
+        working-directory: app
+        run: flutter build apk --debug
+
+  functions:
+    name: Functions
+    if: ${{ hashFiles('functions/package.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      # npm ci requires package-lock.json, so the cache path is guaranteed.
+      - name: Install dependencies
+        working-directory: functions
+        run: npm ci
+
+      - name: Lint
+        working-directory: functions
+        run: npm run lint
+
+      - name: Test
+        working-directory: functions
+        run: npm test
+
+      - name: Build
+        working-directory: functions
+        run: npm run build
+
+  admin:
+    name: Admin
+    if: ${{ hashFiles('admin/package.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install dependencies
+        working-directory: admin
+        run: npm ci
+
+      - name: Lint
+        working-directory: admin
+        run: npm run lint
+
+      - name: Test
+        working-directory: admin
+        run: npm test
+
+      - name: Build
+        working-directory: admin
+        run: npm run build
+
+  emulators:
+    name: Emulators
+    if: ${{ hashFiles('firebase.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Cache emulator binaries
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('firebase.json') }}
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15
+
+      # The demo-* project id keeps the suite local. Task 0.7 owns firebase.json
+      # and the final test script name; adjust this line there if it differs.
+      - name: Run emulator suite tests
+        run: firebase emulators:exec --only auth,firestore,storage --project demo-aaroh "npm --prefix functions run test:emulators"
+
+  ci-gate:
+    name: CI Gate
+    if: ${{ always() }}
+    needs:
+      - bootstrap
+      - commit-lint
+      - secret-scan
+      - dependency-audit
+      - app
+      - functions
+      - admin
+      - emulators
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every needed job succeeded or was skipped
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          echo "$RESULTS" | jq -e 'to_entries | map(select(.value.result != "success" and .value.result != "skipped")) | length == 0' > /dev/null
