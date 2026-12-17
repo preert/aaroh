@@ -16,3 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ARCHITECTURE with context diagram, TESTING, GIT_WORKFLOW, SECURITY,
   CONTRIBUTING, ADR template and index, plus `scripts/bootstrap.sh` and the CI
   bootstrap job that runs the README steps. (0.2)
+- CI v1: commit lint (same validator as the local hook), gitleaks history scan,
+  dependency audit (npm audit + osv-scanner), guarded App/Functions/Admin/
+  Emulators jobs with caching, and a CI Gate job required on `develop` and
+  `main`; proven that a deliberately failing test blocks a merge. (0.3)
