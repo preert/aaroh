@@ -50,6 +50,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pinned to the local toolchain: floating `stable` pulled 3.50.3,
+          # where package:flutter/material.dart is already deprecated.
+          flutter-version: 3.41.4
           channel: stable
           cache: true
 
@@ -135,6 +138,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pinned to the local toolchain: floating `stable` pulled 3.50.3,
+          # where package:flutter/material.dart is already deprecated.
+          flutter-version: 3.41.4
           channel: stable
           cache: true
 

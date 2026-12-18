@@ -30,7 +30,7 @@ Package ID: `in.aartiq.aaroh` · Plan and task list: [`docs/TODO.md`](docs/TODO.
 | Tool | Version | Check |
 | --- | --- | --- |
 | git | 2.40+ | `git --version` |
-| Flutter (stable) | 3.41+ | `flutter --version` |
+| Flutter (stable) | 3.41.4 (pinned — CI pins the same version) | `flutter --version` |
 | Dart | bundled with Flutter | `dart --version` |
 | Node.js | 26 LTS | `node --version` |
 | npm | 11+ | `npm --version` |
