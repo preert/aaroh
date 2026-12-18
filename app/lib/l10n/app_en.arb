@@ -1,0 +1,9 @@
+{
+  "@@locale": "en",
+  "appTitle": "Aaroh",
+  "homeTagline": "Question papers, offline.",
+  "switchLanguageTooltip": "Switch language",
+  "switchToGujarati": "ગુજરાતી",
+  "errorTitle": "Something went wrong",
+  "errorHint": "Restart the app — the problem was logged."
+}

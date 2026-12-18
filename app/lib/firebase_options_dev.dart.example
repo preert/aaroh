@@ -1,0 +1,12 @@
+// PLACEHOLDER — copied to firebase_options_dev.dart by
+// scripts/init-firebase-config.sh. Real values come from
+// `flutterfire configure` (task 0.7) and are NEVER committed.
+import 'package:firebase_core/firebase_core.dart';
+
+const FirebaseOptions firebaseOptionsDev = FirebaseOptions(
+  apiKey: 'PLACEHOLDER-dev-not-a-real-key',
+  appId: '1:000000000000:android:0000000000000000000000',
+  messagingSenderId: '000000000000',
+  projectId: 'demo-aaroh-dev',
+  storageBucket: 'demo-aaroh-dev.appspot.com',
+);
