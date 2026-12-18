@@ -7,9 +7,10 @@ Firebase backend, Gujarati and English from day one.
 
 Package ID: `in.aartiq.aaroh` · Plan and task list: [`docs/TODO.md`](docs/TODO.md)
 
-> **Status:** Phase 0 (foundations). The app, functions and admin skeletons are
-> created by tasks 0.6–0.8; until then `scripts/bootstrap.sh` reports them as
-> *pending* and still runs every step that exists. The full "running against the
+> **Status:** Phase 0 (foundations). The Flutter app skeleton exists (task
+> 0.6); the functions and admin skeletons arrive with tasks 0.7–0.8. Until
+> then `scripts/bootstrap.sh` reports them as *pending* and still runs every
+> step that exists. The full "running against the
 > emulators" flow re-verifies at checkpoint 0.CP.
 
 ## Repository layout
@@ -60,8 +61,8 @@ fails — the same script runs in CI, so README and CI cannot drift apart.
 > script prints `pending` for anything not yet created.
 
 ```sh
-# Flutter app (task 0.6)
-cd app && flutter run
+# Flutter app (task 0.6) — dev flavor; use stage/prod to match
+cd app && flutter run --flavor dev --dart-define=FLAVOR=dev
 
 # Cloud Functions (task 0.7)
 cd functions && npm run serve        # runs against the emulators

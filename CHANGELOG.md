@@ -23,3 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ADR-0001: stack and content-delivery defaults — criteria, rejected
   alternatives per layer, and the argument for signed chapter packs over live
   Firestore reads. (0.4)
+- Flutter app skeleton: dev/stage/prod flavors with per-flavor Firebase config
+  (real values never committed, placeholder examples wired into bootstrap and
+  CI), Riverpod + go_router, light/dark themes, en/gu localizations, error
+  boundary, logger, strict lints, widget tests and an on-emulator integration
+  test for launch and language switch. (0.6)

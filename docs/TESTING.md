@@ -46,6 +46,7 @@ are applied and which commands run where.
 | README bootstrap | `./scripts/bootstrap.sh` | task 0.2 |
 | App | `cd app && flutter analyze && flutter test` | task 0.6 |
 | App coverage | `cd app && flutter test --coverage` | task 0.6 |
+| App on emulator | `cd app && flutter test integration_test --flavor dev --dart-define=FLAVOR=dev -d <device>` | task 0.6 |
 | Functions | `cd functions && npm run lint && npm test` | task 0.7 |
 | Admin | `cd admin && npm run lint && npm test` | task 0.8 |
 | Security Rules | `cd functions && npm run test:rules` (emulator) | task 0.7 |
