@@ -260,6 +260,13 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      # The rules and smoke tests run from functions/ (test:emulators).
+      - name: Install test dependencies
+        working-directory: functions
+        run: npm ci
 
       - name: Cache emulator binaries
         uses: actions/cache@v6
@@ -270,8 +277,7 @@ jobs:
       - name: Install Firebase CLI
         run: npm install --global firebase-tools@15
 
-      # The demo-* project id keeps the suite local. Task 0.7 owns firebase.json
-      # and the final test script name; adjust this line there if it differs.
+      # The demo-* project id keeps the suite local.
       - name: Run emulator suite tests
         run: firebase emulators:exec --only auth,firestore,storage --project demo-aaroh "npm --prefix functions run test:emulators"
 
