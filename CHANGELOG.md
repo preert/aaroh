@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ADR-0001: stack and content-delivery defaults — criteria, rejected
   alternatives per layer, and the argument for signed chapter packs over live
   Firestore reads. (0.4)
+- Admin skeleton: Next.js 16 panel with a staff sign-in stub, an
+  emulator-aware Firebase client config (unit-tested), a live emulator status
+  probe, and a Playwright smoke suite that runs against the local emulator
+  suite in CI and `bootstrap.sh`. (0.8)
 - Flutter app skeleton: dev/stage/prod flavors with per-flavor Firebase config
   (real values never committed, placeholder examples wired into bootstrap and
   CI), Riverpod + go_router, light/dark themes, en/gu localizations, error
