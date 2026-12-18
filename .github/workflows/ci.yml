@@ -247,6 +247,23 @@ jobs:
         working-directory: admin
         run: npm run build
 
+      # Smoke suite runs against the emulator suite (task 0.8).
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('admin/package-lock.json') }}
+
+      - name: Install Playwright browsers
+        working-directory: admin
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15
+
+      - name: Run admin smoke tests against emulators
+        run: firebase emulators:exec --only auth,firestore --project demo-aaroh "npm --prefix admin run test:e2e"
+
   emulators:
     name: Emulators
     needs: detect

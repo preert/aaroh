@@ -7,10 +7,10 @@ Firebase backend, Gujarati and English from day one.
 
 Package ID: `in.aartiq.aaroh` · Plan and task list: [`docs/TODO.md`](docs/TODO.md)
 
-> **Status:** Phase 0 (foundations). The Flutter app skeleton exists (task
-> 0.6); the functions and admin skeletons arrive with tasks 0.7–0.8. Until
-> then `scripts/bootstrap.sh` reports them as *pending* and still runs every
-> step that exists. The full "running against the
+> **Status:** Phase 0 (foundations). The Flutter app, Cloud Functions and
+> admin panel skeletons exist (tasks 0.6–0.8). Until `packages/` arrives,
+> `scripts/bootstrap.sh` reports it as *pending* and still runs every step
+> that exists. The full "running against the
 > emulators" flow re-verifies at checkpoint 0.CP.
 
 ## Repository layout
@@ -67,8 +67,9 @@ cd app && flutter run --flavor dev --dart-define=FLAVOR=dev
 # Cloud Functions (task 0.7) — builds, then runs on the local emulators
 cd functions && npm run serve
 
-# Admin panel (task 0.8)
-cd admin && npm run dev
+# Admin panel (task 0.8) — emulator mode points the client SDK at the
+# local auth/firestore emulators (start those first)
+cd admin && NEXT_PUBLIC_USE_EMULATORS=1 npm run dev
 
 # Firebase emulators (firebase.json, task 0.7)
 firebase emulators:start
@@ -87,6 +88,8 @@ cd functions && npm test             # task 0.7 onwards
 firebase emulators:exec --project demo-aaroh \
   "npm --prefix functions run test:emulators"   # rules + smoke, task 0.7
 cd admin && npm test                 # task 0.8 onwards
+firebase emulators:exec --only auth,firestore --project demo-aaroh \
+  "npm --prefix admin run test:e2e"  # admin smoke, task 0.8
 ```
 
 Strategy, coverage floors and fixture rules: [`docs/TESTING.md`](docs/TESTING.md).

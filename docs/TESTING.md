@@ -49,6 +49,7 @@ are applied and which commands run where.
 | App on emulator | `cd app && flutter test integration_test --flavor dev --dart-define=FLAVOR=dev -d <device>` | task 0.6 |
 | Functions | `cd functions && npm run lint && npm test` | task 0.7 |
 | Admin | `cd admin && npm run lint && npm test` | task 0.8 |
+| Admin smoke | `firebase emulators:exec --only auth,firestore --project demo-aaroh "npm --prefix admin run test:e2e"` (Playwright vs emulators) | task 0.8 |
 | Security Rules | `firebase emulators:exec --project demo-aaroh "npm --prefix functions run test:emulators"` (smoke + deny-all tests) | task 0.7 |
 | End-to-end | per package (`flutter drive`, Playwright) | phases 3–6 |
 

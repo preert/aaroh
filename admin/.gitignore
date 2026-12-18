@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Real Firebase config — copy to .env.local, NEVER commit real values
+.env.local
+.env*.local
+
+# Playwright
+test-results/
+playwright-report/
