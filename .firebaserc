@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "aaroh0211",
+    "dev": "aaroh0211",
+    "stage": "aaroh-stage",
+    "prod": "aaroh-prod"
+  }
+}

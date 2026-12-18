@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Task 0.7 baseline: deny everything. Phase 1 opens exactly the paths the
+// threat model needs (media, signed chapter packs), one rule at a time, each
+// covered by a test here (functions/test/emulators/storage-rules.test.ts).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
