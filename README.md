@@ -64,13 +64,13 @@ fails — the same script runs in CI, so README and CI cannot drift apart.
 # Flutter app (task 0.6) — dev flavor; use stage/prod to match
 cd app && flutter run --flavor dev --dart-define=FLAVOR=dev
 
-# Cloud Functions (task 0.7)
-cd functions && npm run serve        # runs against the emulators
+# Cloud Functions (task 0.7) — builds, then runs on the local emulators
+cd functions && npm run serve
 
 # Admin panel (task 0.8)
 cd admin && npm run dev
 
-# Firebase emulators (task 0.7 provides firebase.json)
+# Firebase emulators (firebase.json, task 0.7)
 firebase emulators:start
 ```
 
@@ -84,6 +84,8 @@ emulator suite; shared work uses the **dev** project only.
 ./scripts/bootstrap.sh              # full clean-machine setup check
 cd app && flutter test               # task 0.6 onwards
 cd functions && npm test             # task 0.7 onwards
+firebase emulators:exec --project demo-aaroh \
+  "npm --prefix functions run test:emulators"   # rules + smoke, task 0.7
 cd admin && npm test                 # task 0.8 onwards
 ```
 

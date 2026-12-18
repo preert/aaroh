@@ -28,3 +28,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CI), Riverpod + go_router, light/dark themes, en/gu localizations, error
   boundary, logger, strict lints, widget tests and an on-emulator integration
   test for launch and language switch. (0.6)
+- Firebase skeleton: three projects (`aaroh0211` dev, `aaroh-stage`,
+  `aaroh-prod`) with Firestore in `asia-south1`, `firebase.json` +
+  `.firebaserc`, the emulator suite (auth, firestore, storage) locally and in
+  CI, deny-all Security Rules with emulator tests (smoke round-trip plus
+  unauthenticated read/write/download denied), a TypeScript Cloud Functions
+  scaffold with a health endpoint, and the real dev config wired into the
+  app's gitignored `firebase_options_dev.dart` with `Firebase.initializeApp`
+  at startup. (0.7)
+
+### Changed
+
+- Sign-in decision D6: **Google Sign-In** replaces phone OTP — no SMS, no
+  per-message cost, no Blaze dependency for auth (owner, 2026-12-18).
+- Blaze plan deferred: all three Firebase projects stay on the free Spark
+  plan until the first Cloud Functions deploy (1.7) or Secret Manager use
+  (1.14); budget alerts are configured then (owner, 2026-12-18). (0.7)

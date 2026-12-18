@@ -8,7 +8,8 @@
 
 Aaroh must ship in 4–6 months with 2–3 engineers: an Android-first,
 offline-capable question-paper generator for GSEB Std 12 teachers, backend on
-Firebase only (locked, [`TODO.md`](../TODO.md) §4), phone OTP sign-in (D6),
+Firebase only (locked, [`TODO.md`](../TODO.md) §4), Google Sign-In (D6,
+changed 2026-12-18),
 Gujarati and English from day one, publisher-licensed content that must not be
 scrapeable, and costs that stay predictable for a small business. Target
 devices run Android 8 (API 26) to 16, with Play's API-36 and 16 KB page-size
@@ -38,7 +39,7 @@ are recorded with the reason they lost against the criteria above.
 | App architecture | **Riverpod** (state/DI), **go_router** (navigation), gen_l10n (en + gu) | *Provider:* legacy, less testable (C5). *Bloc:* more boilerplate for the same result (C4). *Manual DI:* untestable at 90 % coverage floor (C5). |
 | Local storage | **Drift (SQLite)** for downloaded packs, drafts and full-text search | *sqflite:* raw SQL, no type safety, painful migrations (C6). *Hive/Isar:* no relational joins or solid FTS for question filters (C1, Phase 4 exit gate). *Room:* Kotlin-only, not usable from Dart. |
 | Background work | **WorkManager** | *Plain services:* die with the process; downloads must survive process death (task 4.6). |
-| Sign-in | **Firebase Authentication, phone provider** (locked D6) | *Email/password as primary:* teachers expect OTP, more support load. *Google Sign-In:* not reliably available to every teacher account. *Identity Platform:* only if abuse or volume demands it (Backlog evaluation). |
+| Sign-in | **Firebase Authentication, Google Sign-In** (D6, changed by owner 2026-12-18; supersedes the phone provider below) | *Phone OTP as primary:* needs Blaze for SMS and bills per message — dropped with the auth part of the billing deferral. *Email/password as primary:* more support load for teacher accounts. *Identity Platform:* only if abuse or volume demands it (Backlog evaluation). |
 | Authoring database | **Firestore**, Mumbai region (locked D11) | *Postgres/MySQL on Cloud Run:* leaves Firebase-only scope, loses emulator rules testing and managed backups (C4, C5). *Realtime Database:* no useful queries, weaker security model. |
 | Content delivery to the app | **Signed, versioned chapter packs in Cloud Storage** — see next section | Live Firestore reads, custom API, static CDN JSON: all rejected below. |
 | Compute | **Cloud Functions (TypeScript)** for import, publish, pack build, entitlement checks, duplicate detection, scheduled jobs | *Cloud Run services:* more ops (scaling, rollouts) for no gain at this scale (C4); can take over hot paths later if a Function proves too slow. *Cloud Scheduler + scripts only:* no event triggers for publish. |

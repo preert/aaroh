@@ -32,3 +32,6 @@ Next free number for anything else: **ADR-0008**.
 | --- | --- | --- |
 | 2026-12-17 | Where the code lives | GitHub repository `preert/aaroh`. Created private; the owner then chose to make it **public**, because GitHub gates required status checks (branch protection and rulesets) on paid plans for private repos. No secrets are in the repository (gitleaks enforced locally and in CI) |
 | 2026-12-17 | Task 0.2 acceptance timing | Docs and bootstrap CI land in 0.2; the full "app, functions and admin on emulators" proof re-verifies at checkpoint 0.CP |
+| 2026-12-18 | Sign-in method (D6) | **Google Sign-In** replaces phone OTP: no SMS, no per-message cost, no Blaze dependency for auth. Supersedes the sign-in row of ADR-0001; Phase 3 sign-in tasks are reworded when reached |
+| 2026-12-18 | Blaze plan timing | **Deferred** — all three projects stay on the free Spark plan until the first Cloud Functions deploy (1.7) or Secret Manager use (1.14); enable Blaze with budget alerts then. The cloud Storage bucket creation waits for it too |
+| 2026-12-18 | Firebase projects | Created up front: dev `aaroh0211` (owner), stage `aaroh-stage`, prod `aaroh-prod`; Firestore in `asia-south1` (Mumbai) on each; Google provider selection happens with the sign-in work |
