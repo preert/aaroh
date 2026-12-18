@@ -51,6 +51,13 @@ else
   failed "hook tests failed"
 fi
 
+echo "-- firebase config placeholders --"
+if ./scripts/init-firebase-config.sh; then
+  ok "firebase config placeholders ready"
+else
+  failed "firebase config placeholders"
+fi
+
 echo "-- project dependencies --"
 if [ -f app/pubspec.yaml ]; then
   if (cd app && flutter pub get); then ok "app: flutter pub get"; else failed "app: flutter pub get"; fi

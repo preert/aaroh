@@ -138,13 +138,16 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Create Firebase config placeholders
+        run: ./scripts/init-firebase-config.sh
+
       - name: Install dependencies
         working-directory: app
         run: flutter pub get
 
       - name: Check formatting
         working-directory: app
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: dart format --output=none --set-exit-if-changed lib test integration_test
 
       - name: Analyze
         working-directory: app
@@ -154,9 +157,9 @@ jobs:
         working-directory: app
         run: flutter test --coverage
 
-      - name: Build debug APK
+      - name: Build debug APK (dev flavor)
         working-directory: app
-        run: flutter build apk --debug
+        run: flutter build apk --debug --flavor dev --dart-define=FLAVOR=dev
 
   functions:
     name: Functions
