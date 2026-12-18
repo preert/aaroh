@@ -77,7 +77,13 @@ fi
 
 echo "-- emulators --"
 if [ -f firebase.json ]; then
-  ok "firebase.json present — start with: firebase emulators:start"
+  # Proves the suite starts on a clean machine; the real smoke and deny-all
+  # rules tests run in the CI Emulators job (`npm run test:emulators`).
+  if firebase emulators:exec --only auth,firestore,storage --project demo-aaroh "true"; then
+    ok "emulator suite starts (interactive: firebase emulators:start)"
+  else
+    failed "emulator suite"
+  fi
 else
   skip "emulator suite not configured yet (task 0.7)"
 fi

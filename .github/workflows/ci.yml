@@ -71,6 +71,13 @@ jobs:
           sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
           gitleaks version
 
+      # bootstrap.sh starts the emulators once firebase.json exists (task 0.7).
+      - name: Cache emulator binaries
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('firebase.json') }}
+
       - name: Run README bootstrap steps
         run: ./scripts/bootstrap.sh
 
