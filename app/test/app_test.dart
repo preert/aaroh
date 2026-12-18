@@ -54,9 +54,15 @@ void main() {
   });
 
   test('each flavor selects its own Firebase project', () {
-    expect(firebaseOptionsFor(Flavor.dev).projectId, 'demo-aaroh-dev');
-    expect(firebaseOptionsFor(Flavor.stage).projectId, 'demo-aaroh-stage');
-    expect(firebaseOptionsFor(Flavor.prod).projectId, 'demo-aaroh-prod');
+    // Exact project IDs are placeholders in CI and real values on a
+    // configured machine (never committed), so assert the mapping instead
+    // of the values: three flavors must resolve to three distinct,
+    // non-empty projects.
+    final projectIds = {
+      for (final flavor in Flavor.values) firebaseOptionsFor(flavor).projectId,
+    };
+    expect(projectIds.length, Flavor.values.length);
+    expect(projectIds.every((id) => id.isNotEmpty), isTrue);
     // No FLAVOR dart-define in tests: the safe default is dev.
     expect(Flavor.current, Flavor.dev);
   });

@@ -6,7 +6,7 @@
 
 ## Context
 
-Aaroh lets a GSEB Std 12 teacher sign in with a phone number, browse a
+Aaroh lets a GSEB Std 12 teacher sign in with their Google account, browse a
 publisher-approved question catalogue, compose a paper offline and export a
 print-quality PDF in Gujarati or English.
 
@@ -21,7 +21,7 @@ flowchart LR
     end
 
     subgraph FB["Firebase project (dev / stage / prod, Mumbai region)"]
-        AUTH["Firebase Auth<br/>phone + OTP"]
+        AUTH["Firebase Auth<br/>Google Sign-In"]
         FS["Firestore<br/>content, metadata, users"]
         ST["Cloud Storage<br/>media + signed chapter packs"]
         FN["Cloud Functions (TypeScript)<br/>import, publish, pack build,<br/>entitlements, scheduled jobs"]
@@ -29,7 +29,7 @@ flowchart LR
     end
 
     T -->|"sign-in, catalogue, compose"| UI
-    UI -->|"OTP, profile"| AUTH
+    UI -->|"sign-in, profile"| AUTH
     UI -->|"small catalogue collections only"| FS
     UI -->|"one signed pack per chapter"| ST
     ST --> DB
@@ -50,7 +50,7 @@ editing; the app never reads the `questions` collection.
 | Layer | Choice | Notes |
 | --- | --- | --- |
 | App | Flutter (stable), Dart 3, Riverpod, go_router, Drift, WorkManager, gen_l10n | minSdk 26, targetSdk 36, `in.aartiq.aaroh` |
-| Sign-in | Firebase Authentication, phone provider | custom claims carry roles and entitlements version |
+| Sign-in | Firebase Authentication, Google Sign-In | custom claims carry roles and entitlements version |
 | Data | Firestore (Mumbai), Cloud Storage, Cloud Functions (TypeScript) | Security Rules default to deny, tested in the emulator suite |
 | Admin | Next.js + TypeScript on Firebase Hosting, TipTap + KaTeX | staff sign-in with MFA, Playwright tests |
 | PDF | decided by Spikes A–D → ADR-0003 | leading candidate: HTML/CSS + KaTeX + Noto Gujarati via WebView print adapter |

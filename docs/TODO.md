@@ -88,7 +88,7 @@ At the end of every phase the agent must:
 | D3 | MVP audience | Locked (default) | Teachers only, 18+; no student accounts until a parental-consent flow exists |
 | D4 | Launch scope | Locked | GSEB Std 12 only, 1–2 chapters of one subject first; confirm the board’s syllabus-change calendar before widening |
 | D5 | First publishers and the format they will give content in | Open, before Phase 2 | Four candidates in §3.1; Phase 2 runs on sample content you own until one signs |
-| D6 | Sign-in method | Locked | Firebase Authentication, phone number with SMS OTP |
+| D6 | Sign-in method | Locked | Firebase Authentication with **Google Sign-In** (owner, 2026-12-18 — supersedes the earlier phone-OTP default; recorded in `DECISIONS/`. Phase 3 task wordings updated when reached) |
 | D7 | Billing path after the free year | Open, before R3 (the schema supports it from 1.12) | Decide with the Play Payments policy open in front of you |
 | D8 | Hosting | Locked | Firebase on Google Cloud, Mumbai region; monthly budget cap still to set |
 | D9 | Budget for OCR and AI APIs and for Gujarati data entry | Open, before 0.16 | The spike runs on a small capped budget |
@@ -112,7 +112,7 @@ Questions taken from a board textbook belong to the board, and questions in a pr
 ## 4. Default tech stack (confirmed or changed in ADR-0001)
 
 - **App:** Flutter (stable) with Dart 3, Riverpod, go\_router, `firebase_auth`, `cloud_firestore`, `firebase_messaging`, `firebase_crashlytics`, `firebase_app_check`, Drift (SQLite) for downloaded chapter packs, WorkManager for background work, gen\_l10n (English, Gujarati). Android minSdk 26, targetSdk 36, application ID `in.aartiq.aaroh`.
-- **Sign-in:** Firebase Authentication with the phone provider. It needs the Blaze plan (a billing account) and bills per SMS by country; set the SMS region policy to India only and enforce App Check. Custom claims carry roles (teacher, editor, reviewer, publisherAdmin, admin) and the entitlements version.
+- **Sign-in:** Firebase Authentication with Google Sign-In (owner decision 2026-12-18; the earlier phone-OTP default needed Blaze for SMS and billed per message). Custom claims carry roles (teacher, editor, reviewer, publisherAdmin, admin) and the entitlements version.
 - **Data:** Firestore in the Mumbai region is the authoring and metadata database, protected by Security Rules that are tested in the Firebase emulator suite. Cloud Storage holds media and the signed chapter packs. Cloud Functions (TypeScript) handle import, publish and pack building, entitlement checks, duplicate detection and scheduled jobs.
 - **Why packs and not live reads:** Firestore bills per document read, so loading thousands of questions per teacher per chapter would cost money and need a network. One signed pack per chapter is a single download, works offline and keeps content protected. Firestore stays the single source of truth for editing.
 - **Admin:** Next.js and TypeScript on Firebase Hosting, TipTap editor with KaTeX, staff sign in with Firebase Auth plus MFA, Playwright tests against the emulators.
@@ -135,7 +135,6 @@ Questions taken from a board textbook belong to the board, and questions in a pr
 | DPDP Rules: children’s-data duties start around 13 May 2027 and the school exemption is narrow | D3 teachers-only MVP · 3.5 consent records · 8.3 privacy review |
 | Play: new apps and updates must target API 36; 16 KB page-size support is required; new personal accounts need a 12-tester, 14-day closed test | 0.19 CI check · 8.4 · 8.10 · D2 |
 | Play Payments policy requires Play Billing for in-app digital content, with an alternative-billing option in India and a consumption-only route | D7 · R3 |
-| Firebase phone sign-in needs the Blaze plan and bills per SMS by country, with a base cap of 3,000 SMS a day; new projects send to no region until you allow it | 0.20 · 3.1 · 3.2 · B4 |
 | Paper-leak prevention and role-based access are selling points for school-grade tools | 6.10 trace marker · R7 secure timed release |
 
 ## Phase 0 — Foundations and risk spikes
@@ -148,7 +147,7 @@ Questions taken from a board textbook belong to the board, and questions in a pr
 - [x] **0.4** ADR-0001 stack and defaults (§4) — criteria and rejected alternatives, including why chapter packs and not live Firestore reads. *Done when:* you approve it.
 - [!] **0.5** **\[YOU\]** ADR-0002 name and IDs — Aaroh, `in.aartiq.aaroh`; trademark, Play-name, domain and App Store checks recorded. *Done when:* no conflicts are found and the package ID is reserved in a Play Console draft. — **blocked 2026-12-17:** needs the owner's Play Console draft reservation (B2), conflict searches and any rename decision (B1).
 - [x] **0.6** Flutter skeleton — dev, stage and prod flavors each with its own Firebase config (never committed), light and dark theme, go\_router, Riverpod, error boundary, logger, English and Gujarati localization, strict lints. *Done when:* the app runs on an emulator in both languages and `flutter analyze` is clean. *Tests:* smoke widget test; integration test for launch and language switch.
-- [ ] **0.7** Firebase skeleton — three Firebase projects (dev, stage, prod) in the Mumbai region; Blaze plan with budget alerts; Firestore, Auth, Storage and Functions initialised; emulator suite for local work and CI; deny-all Security Rules baseline. *Done when:* an emulator smoke test passes and a rules test proves an unauthenticated read is denied. *Tests:* Security Rules unit tests in the emulator.
+- [~] **0.7** Firebase skeleton — three Firebase projects (dev `aaroh0211`, stage `aaroh-stage`, prod `aaroh-prod`) in the Mumbai region, all on the free **Spark** plan (owner decision 2026-12-18: **Blaze deferred** until the first Cloud Functions deploy in 1.7 or Secret Manager use in 1.14, with budget alerts then; the cloud Storage bucket is deferred with it); Firestore, Auth and Functions initialised; emulator suite for local work and CI; deny-all Security Rules baseline. *Done when:* an emulator smoke test passes and a rules test proves an unauthenticated read is denied. *Tests:* Security Rules unit tests in the emulator.
 - [ ] **0.8** Admin skeleton — Next.js on Firebase Hosting, staff sign-in stub, Firebase client SDK. *Tests:* Playwright smoke test against the emulators.
 - [ ] **0.9** Design system v0 — colour, type and spacing tokens; core components with loading, empty and error states; accessibility baselines (48 dp targets, 4.5:1 contrast, 200% font scale). *Tests:* golden tests per component in light and dark, English and Gujarati.
 - [ ] **0.10** Fixtures and device matrix — 40 sample questions (20 Gujarati, 20 English) with fractions, chemical equations, tables, diagrams, either-or and passage-based items, using only content you own or have rights to; device matrix (Android 8 low-RAM, mid-range, tablet, plus emulators). *Done when:* fixtures live in `/packages/fixtures` and the matrix is in TESTING.md.
@@ -161,7 +160,7 @@ Questions taken from a board textbook belong to the board, and questions in a pr
 - [ ] **0.17** **\[RISK\]** Spike F — content protection: AES-GCM encrypted chapter packs with the key in the Android Keystore, plus a PDF trace marker; the threat model states plainly what is and is not protected. *Done when:* unpacking takes under 1 s per chapter on the mid-range device and ADR-0005 is merged.
 - [ ] **0.18** Observability baseline — crash and error reporting wired into the app, functions and admin. *Done when:* a deliberate test crash appears in the dashboards.
 - [ ] **0.19** Build compliance in CI — release build targets API 36; native libraries checked for 16 KB alignment (`zipalign -c -P 16 4`). *Done when:* the check runs on the Flutter skeleton’s release build and fails the pipeline if anything is misaligned.
-- [ ] **0.20** Firebase guardrails — App Check with Play Integrity enforced in stage and prod, budget alerts per project, SMS region policy set to India only. *Done when:* a request without an App Check token is rejected in stage and a test budget threshold fires an alert.
+- [ ] **0.20** Firebase guardrails — App Check with Play Integrity enforced in stage and prod, budget alerts per project (Blaze: set up with it, see 0.7). *Done when:* a request without an App Check token is rejected in stage and a test budget threshold fires an alert.
 - [ ] **0.CP** Checkpoint (§2.6) against the exit gate above.
 
 ## Phase 1 — Firebase backend and content model

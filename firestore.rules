@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Task 0.7 baseline: deny everything. Phase 1 opens exactly the paths the
+// threat model needs, one rule at a time, each covered by a test here
+// (functions/test/emulators/firestore-rules.test.ts).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

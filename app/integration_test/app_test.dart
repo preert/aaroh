@@ -11,7 +11,7 @@ void main() {
     // flutter_test requires it restored before the test body returns.
     final errorWidgetBuilderBefore = ErrorWidget.builder;
 
-    app.main();
+    await app.main();
     await tester.pumpAndSettle();
 
     expect(find.text('Question papers, offline.'), findsOneWidget);
